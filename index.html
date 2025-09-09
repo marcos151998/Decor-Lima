@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Decor Lima | Cortinas & Papéis de Parede</title>
+  <meta name="description" content="Especialistas em cortinas sob medida e papéis de parede em BH e região. Consultoria, medição e instalação profissional." />
+
+  <!-- Fontes & Ícones -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    :root{
+      --rose-800:#b31356;
+      --rose-700:#be185d;
+      --rose-600:#e11d48;
+      --rose-100:#ffe4e6;
+      --ink:#1f2937;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --bg:#ffffff;
+      --radius:18px;
+      --shadow:0 10px 28px rgba(190,24,93,.12);
+      --hair:#eef2f7;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial,sans-serif;color:var(--ink);background:var(--bg)}
+    img{max-width:100%;display:block}
+    a{text-decoration:none;color:inherit}
+    .container{width:min(1140px,92%);margin-inline:auto}
+
+    /* Botões */
+    .btn{display:inline-flex;gap:.6rem;align-items:center;padding:.9rem 1.15rem;border-radius:999px;font-weight:600;transition:.15s ease;box-shadow:var(--shadow)}
+    .btn-primary{background:var(--rose-700);color:#fff}
+    .btn-primary:hover{background:var(--rose-600);transform:translateY(-1px)}
+    .btn-ghost{background:#fff;color:var(--rose-700);border:2px solid var(--rose-700)}
+    .btn-ghost:hover{background:var(--rose-100)}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--hair)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .logo{display:flex;align-items:center;gap:.6rem;font-weight:700}
+    .logo .logo-avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--rose-100)}
+    .menu{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+    .menu a{padding:.5rem .7rem;border-radius:10px}
+    .menu a:hover{background:#f6f7fb}
+    .menu-toggle{display:none;border:none;background:transparent;font-size:1.5rem}
+
+    /* Hero */
+    .hero{position:relative;isolation:isolate}
+    .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(120deg, var(--rose-100), #fff 40%, var(--rose-100))}
+    .hero-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;padding:60px 0}
+    .kicker{display:inline-flex;align-items:center;gap:.6rem;background:var(--rose-100);color:var(--rose-800);padding:.35rem .7rem;border-radius:999px;font-weight:700}
+    h1{font-family:'Playfair Display',serif;font-size:clamp(34px,4.2vw,56px);line-height:1.05;margin:12px 0 10px}
+    .hero p{color:var(--muted);font-size:1.05rem;margin:0 0 14px}
+    .photo{border-radius:20px;overflow:hidden;box-shadow:var(--shadow);justify-self:end;max-width:520px}
+    .photo img{aspect-ratio:4/3;object-fit:cover}
+
+    /* Seções */
+    section{padding:60px 0}
+    .section-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+    .section-head h2{font-family:'Playfair Display',serif;font-size:clamp(26px,3vw,36px);margin:0}
+    .section-head p{color:var(--muted);margin:0}
+
+    /* Cards Serviços */
+    .grid{display:grid;gap:16px}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .card{background:var(--card);border:1px solid var(--hair);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+    .card i{font-size:1.4rem;color:var(--rose-700)}
+    .card h3{margin:10px 0 4px;font-size:1.05rem}
+    .card p{color:var(--muted);margin:0}
+    .card.clickable{cursor:pointer}
+
+    /* Portfólio */
+    .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+    .filter{padding:.5rem .9rem;border-radius:999px;border:1px solid #f1a5b1;background:#fff;cursor:pointer;font-weight:600;color:var(--rose-700)}
+    .filter.active{background:var(--rose-700);color:#fff;border-color:var(--rose-700)}
+    .gallery{display:grid;grid-template-columns:repeat(auto-fill, minmax(260px,1fr));gap:16px}
+    .gallery .item{background:#fff;border:1px solid var(--hair);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);transition:transform .12s ease}
+    .gallery .item:hover{transform:translateY(-2px)}
+    .gallery figure{margin:0}
+    .gallery img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+
+    /* Lightbox */
+    .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:1000}
+    .lightbox.open{display:flex}
+    .lightbox-inner{position:relative;max-width:92vw;max-height:88vh}
+    .lightbox img{max-width:92vw;max-height:80vh;border-radius:12px;box-shadow:0 0 20px rgba(0,0,0,.5)}
+    .lb-close,.lb-prev,.lb-next{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.15);border:none;color:#fff;font-size:28px;height:48px;width:48px;border-radius:50%;cursor:pointer}
+    .lb-close{top:-18px;right:-18px;transform:none;font-size:30px}
+    .lb-prev{left:-64px}
+    .lb-next{right:-64px}
+    .lb-caption{color:#fff;text-align:center;margin-top:10px;font-size:.95rem}
+
+    /* Contato */
+    .contact{display:grid;grid-template-columns:1.05fr .95fr;gap:24px}
+    form{background:#fff;border:1px solid var(--hair);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+    label{display:block;font-weight:600;margin:.55rem 0 .35rem}
+    input,textarea,select{width:100%;padding:.9rem;border-radius:12px;border:1px solid #e5e7eb;outline:0}
+    textarea{min-height:120px;resize:vertical}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .contact-aside{background:var(--rose-100);border:1px dashed #f1a5b1;padding:18px;border-radius:16px}
+
+    /* Rodapé */
+    footer{padding:36px 0;border-top:1px solid var(--hair);background:#fff}
+    .footer-grid{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
+    .socials{display:flex;gap:10px}
+    .socials a{height:40px;width:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--hair)}
+
+    /* WhatsApp FAB */
+    .fab{position:fixed;right:18px;bottom:18px;height:56px;width:56px;border-radius:50%;display:grid;place-items:center;background:var(--rose-700);color:#fff;box-shadow:var(--shadow)}
+
+    /* Responsivo */
+    @media (max-width: 980px){
+      .hero-inner{grid-template-columns:1fr;gap:24px}
+      .photo{justify-self:stretch;max-width:none}
+      .contact{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:1fr 1fr}
+      .lb-prev{left:6px}.lb-next{right:6px}
+    }
+    @media (max-width: 640px){
+      .menu{display:none;position:absolute;inset:60px 16px auto 16px;background:#fff;border:1px solid var(--hair);padding:12px;border-radius:16px;box-shadow:var(--shadow)}
+      .menu.open{display:flex;flex-direction:column}
+      .menu-toggle{display:block}
+      .grid-3{grid-template-columns:1fr}
+      .lb-prev,.lb-next{top:auto;bottom:12px;transform:none}
+      .lb-close{right:8px;top:8px}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <nav class="container nav">
+      <a href="#home" class="logo">
+        <img class="logo-avatar" src="./img/decorlima-logo.jpeg" alt="Logo Decor Lima" onerror="this.style.display='none'">
+        <span style="font-size:1.3rem;">Decor Lima</span>
+      </a>
+      <button class="menu-toggle" aria-label="abrir menu" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
+      <ul id="menu" class="menu">
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#portfolio">Portfólio</a></li>
+        <li><a href="#contato">Contato</a></li>
+        <li><a class="btn btn-primary" href="#contato">Solicitar Orçamento</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="container hero-inner">
+      <div>
+        <span class="kicker"><i class="fa-solid fa-rug"></i> Cortinas sob medida & Papéis de Parede</span>
+        <h1>Elegância que transforma ambientes.</h1>
+        <p>Consultoria, medição e instalação profissional. Materiais selecionados e acabamentos impecáveis para casas e escritórios.</p>
+        <div style="display:flex;gap:12px;margin-top:6px">
+          <a class="btn btn-primary" href="#contato"><i class="fa-solid fa-phone"></i> Falar com a equipe</a>
+          <a class="btn btn-ghost" href="#portfolio"><i class="fa-solid fa-image"></i> Ver portfólio</a>
+        </div>
+      </div>
+      <div class="photo">
+        <img src="./img/cortina-07.jpeg" alt="Cortina sob medida em sala Decor Lima" onerror="this.src='./img/cortina-01.jpeg'"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- Serviços -->
+  <section id="servicos">
+    <div class="container">
+      <div class="section-head" style="display:block">
+        <h2>Serviços</h2>
+        <p style="margin-top:6px">De ponta a ponta: consultoria, produção e instalação.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card clickable" onclick="abrirFotos('cortinas')" role="button" aria-label="Abrir fotos de cortinas">
+          <i class="fa-solid fa-rug"></i>
+          <h3>Cortinas Sob Medida</h3>
+          <p>Rolô, romana, painel, blackout e voil.</p>
+        </div>
+
+        <div class="card clickable" onclick="abrirFotos('papel')" role="button" aria-label="Abrir fotos de papéis de parede">
+          <i class="fa-solid fa-border-style"></i>
+          <h3>Papéis de Parede</h3>
+          <p>Texturas e estampas com aplicação limpa.</p>
+        </div>
+
+        <div class="card clickable" onclick="document.querySelector('#contato').scrollIntoView({behavior:'smooth'})" role="button" aria-label="Ir para orçamento">
+          <i class="fa-solid fa-ruler-combined"></i>
+          <h3>Consultoria & Medição</h3>
+          <p>Visita técnica e encaixe perfeito.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfólio -->
+  <section id="portfolio" style="background:var(--rose-100)">
+    <div class="container">
+      <div class="section-head">
+        <h2>Portfólio</h2>
+        <p>Alguns trabalhos recentes da Decor Lima.</p>
+      </div>
+      <div class="filters">
+        <button class="filter active" data-filter="all">Tudo</button>
+        <button class="filter" data-filter="cortinas">Cortinas</button>
+        <button class="filter" data-filter="papel">Papéis de Parede</button>
+      </div>
+      <div class="gallery" id="galeria"></div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" aria-modal="true" role="dialog">
+    <div class="lightbox-inner">
+      <button class="lb-close" aria-label="Fechar" onclick="fecharLightbox()">×</button>
+      <button class="lb-prev" aria-label="Anterior" onclick="navLightbox(-1)">❮</button>
+      <img id="lb-img" src="" alt="">
+      <button class="lb-next" aria-label="Próxima" onclick="navLightbox(1)">❯</button>
+      <div id="lb-cap" class="lb-caption"></div>
+    </div>
+  </div>
+
+  <!-- Contato / Orçamento -->
+  <section id="contato">
+    <div class="container contact">
+      <div>
+        <div class="section-head" style="margin-bottom:12px">
+          <h2>Solicite seu orçamento</h2>
+          <p>Conte sobre seu projeto e retornamos rapidamente.</p>
+        </div>
+        <form id="formOrcamento" onsubmit="enviarFormulario(event)">
+          <div class="form-row">
+            <div>
+              <label for="nome">Nome</label>
+              <input id="nome" name="nome" required placeholder="Seu nome" />
+            </div>
+            <div>
+              <label for="telefone">Telefone / WhatsApp</label>
+              <input id="telefone" name="telefone" required placeholder="(31) 99999-9999" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label for="email">E-mail</label>
+              <input id="email" type="email" name="email" placeholder="voce@email.com" />
+            </div>
+            <div>
+              <label for="tipo">Serviços</label>
+              <select id="tipo" name="tipo">
+                <option value="Cortinas">Cortinas</option>
+                <option value="Papel de Parede">Papel de Parede</option>
+                <option value="Consultoria">Consultoria</option>
+                <option value="Outros Serviços">Outros Serviços</option>
+              </select>
+            </div>
+          </div>
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" placeholder="Ambiente, medidas aproximadas, preferências de estilo..."></textarea>
+          <div style="display:flex;gap:10px;align-items:center;margin-top:10px">
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Enviar</button>
+            <small id="status" style="color:var(--muted)"></small>
+          </div>
+        </form>
+      </div>
+      <aside class="contact-aside">
+        <h3 style="margin:0 0 10px">Atendimento</h3>
+        <p style="margin:0 0 6px;color:var(--muted)"><i class="fa-solid fa-location-dot"></i> Belo Horizonte e região</p>
+        <p style="margin:0 0 6px;color:var(--muted)"><i class="fa-brands fa-instagram"></i> <a id="igLink" href="#" target="_blank">@decor_limas</a></p>
+        <p style="margin:0 0 14px;color:var(--muted)"><i class="fa-brands fa-whatsapp"></i> <a id="waLink" href="#" target="_blank">Fale pelo WhatsApp</a></p>
+        <a class="btn btn-ghost" href="#portfolio"><i class="fa-solid fa-camera"></i> Ver mais fotos</a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer>
+    <div class="container footer-grid">
+      <p style="margin:0">© <span id="year"></span> Decor Lima • Cortinas & Papéis de Parede</p>
+      <div class="socials">
+        <a id="instagram" href="#" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a id="whatsapp" href="#" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FAB WhatsApp -->
+  <a id="waFab" class="fab" href="#" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+
+  <script>
+    // ===== Config =====
+    const CONFIG = {
+      instagramUser: 'decor_limas',
+      whatsappNumber: '5531982961721',
+      whatsappMsg: 'Olá! Gostaria de um orçamento para cortinas/papel de parede.',
+      gallery: [
+        { url: './img/cortina-01.jpeg', cat: 'cortinas', alt: 'Cortina sob medida branca em sala' },
+        { url: './img/cortina-02.jpeg', cat: 'cortinas', alt: 'Cortina sob medida cinza em quarto' },
+        { url: './img/cortina-03.jpeg', cat: 'cortinas', alt: 'Cortina sob medida clara em quarto infantil' },
+        { url: './img/cortina-05.jpeg', cat: 'cortinas', alt: 'Cortina sob medida em sala com sofá' },
+        { url: './img/cortina-07.jpeg', cat: 'cortinas', alt: 'Cortina sob medida bege em sala de estar' },
+        { url: './img/cortina-08.jpeg', cat: 'cortinas', alt: 'Cortina sob medida iluminada por lustre' },
+        { url: './img/cortina-09.jpeg', cat: 'cortinas', alt: 'Cortina em sala com sofá marrom' },
+        { url: './img/cortina-10.jpeg', cat: 'cortinas', alt: 'Cortina em quarto com cabeceira estofada' },
+
+        { url: './img/papel-01.jpeg', cat: 'papel', alt: 'Papel de parede em sala sofisticada' },
+        { url: './img/papel-02.jpeg', cat: 'papel', alt: 'Papel de parede floral marrom' },
+        { url: './img/papel-03.jpeg', cat: 'papel', alt: 'Papel de parede bege em corredor' },
+        { url: './img/papel-04.jpeg', cat: 'papel', alt: 'Papel de parede em hall com porta' },
+        { url: './img/papel-06.jpeg', cat: 'papel', alt: 'Papel de parede cinza com espelho redondo' },
+        { url: './img/papel-07.jpeg', cat: 'papel', alt: 'Papel de parede texturizado cinza' },
+      ]
+    };
+
+    // ===== Menu =====
+    function toggleMenu(){ document.getElementById('menu').classList.toggle('open') }
+
+    // Links dinâmicos
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const igUrl = `https://instagram.com/${CONFIG.instagramUser}`;
+    const waUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(CONFIG.whatsappMsg)}`;
+    ['igLink','instagram'].forEach(id=>{ const el=document.getElementById(id); if(el) el.href=igUrl; });
+    ['waLink','whatsapp','waFab'].forEach(id=>{ const el=document.getElementById(id); if(el) el.href=waUrl; });
+
+    // ===== Galeria com Lightbox =====
+    const gal = document.getElementById('galeria');
+    let currentList = [];
+    let currentIdx = 0;
+
+    // render inicial
+    CONFIG.gallery.forEach((item, i)=>{
+      const a = document.createElement('a');
+      a.className = 'item';
+      a.dataset.cat = item.cat;
+      a.href = 'javascript:void(0)';
+      const fig = document.createElement('figure');
+      const img = document.createElement('img');
+      img.src = item.url; img.alt = item.alt; img.loading='lazy';
+      img.onerror = ()=>{ a.style.display='none'; };
+      fig.appendChild(img); a.appendChild(fig); gal.appendChild(a);
+      a.addEventListener('click',()=>openLightboxFrom(i));
+    });
+
+    function rebuildCurrentList(){
+      const filter = document.querySelector('.filter.active')?.dataset.filter || 'all';
+      currentList = [];
+      CONFIG.gallery.forEach((item, i)=>{
+        const el = gal.children[i];
+        const visible = (filter==='all' || item.cat===filter) && el.style.display!=='none';
+        if(visible) currentList.push(i);
+      });
+    }
+    rebuildCurrentList();
+
+    // filtros
+    document.querySelectorAll('.filter').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        CONFIG.gallery.forEach((item,i)=>{
+          const el = gal.children[i];
+          el.style.display = (f==='all' || item.cat===f)?'block':'none';
+        });
+        rebuildCurrentList();
+      });
+    });
+
+    // lightbox
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbCap = document.getElementById('lb-cap');
+
+    function openLightboxFrom(index){
+      rebuildCurrentList();
+      currentIdx = currentList.indexOf(index);
+      if(currentIdx<0) currentIdx = 0;
+      showLightbox();
+    }
+    function showLightbox(){
+      const realIdx = currentList[currentIdx];
+      const item = CONFIG.gallery[realIdx];
+      lbImg.src = item.url;
+      lbImg.alt = item.alt || '';
+      lbCap.textContent = item.alt || '';
+      lb.classList.add('open');
+    }
+    function fecharLightbox(){ lb.classList.remove('open'); }
+    function navLightbox(step){
+      if(!currentList.length) return;
+      currentIdx = (currentIdx + step + currentList.length) % currentList.length;
+      showLightbox();
+    }
+    window.addEventListener('keydown',e=>{
+      if(!lb.classList.contains('open')) return;
+      if(e.key==='Escape') fecharLightbox();
+      if(e.key==='ArrowLeft') navLightbox(-1);
+      if(e.key==='ArrowRight') navLightbox(1);
+    });
+
+    // ===== Form -> WhatsApp =====
+    function enviarFormulario(e){
+      e.preventDefault();
+      const nome = document.getElementById('nome').value.trim();
+      const tel = document.getElementById('telefone').value.trim();
+      const email = (document.getElementById('email')?.value || '').trim();
+      const tipo = (document.getElementById('tipo')?.value || 'Não informado');
+      const msg  = document.getElementById('mensagem').value.trim();
+
+      const texto = `Olá!
+
+Meu nome é ${nome}.
+Telefone: ${tel}
+E-mail: ${email}
+Serviço: ${tipo}
+
+Detalhes: ${msg}`;
+      const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(texto)}`;
+      window.open(url, '_blank');
+
+      const status = document.getElementById('status');
+      if(status){ status.textContent = 'Abrindo WhatsApp…'; setTimeout(()=> status.textContent='', 3500) }
+    }
+
+    // Abre fotos pela categoria ao clicar nos cards
+    function abrirFotos(cat){
+      const btn = document.querySelector(`.filter[data-filter="${cat}"]`);
+      if(btn){ btn.click(); }
+      document.getElementById('portfolio').scrollIntoView({behavior:'smooth'});
+      rebuildCurrentList();
+      if(currentList.length){
+        openLightboxFrom(currentList[0]);
+      }
+    }
+  </script>
+</body>
+</html>
